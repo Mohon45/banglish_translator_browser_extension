@@ -200,11 +200,3 @@ Contributions are welcome! Here's how to get started:
 This project is licensed under the **MIT License** — feel free to use, modify, and distribute it.
 
 ---
-
-<div align="center">
-
-Made with ❤️ for the Bengali community
-
-**[🇧🇩 বাংলায় পড়ুন](#)** · **[Report a Bug](https://github.com/your-username/banglish-converter/issues)** · **[Request a Feature](https://github.com/your-username/banglish-converter/issues)**
-
-</div>
