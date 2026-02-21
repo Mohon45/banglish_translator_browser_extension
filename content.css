@@ -1,0 +1,145 @@
+/* ── Banglish Converter Icon ── */
+#banglish-icon {
+    position: absolute;
+    z-index: 2147483647;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition:
+        opacity 0.18s ease,
+        transform 0.18s ease;
+    cursor: pointer;
+}
+
+#banglish-icon.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.banglish-icon-img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    transition: all 0.2s ease;
+    object-fit: cover;
+}
+
+#banglish-icon:hover .banglish-icon-img {
+    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    transform: scale(1.12);
+}
+
+/* ── Dropdown Menu ── */
+#banglish-menu {
+    position: absolute;
+    z-index: 2147483647;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px) scale(0.95);
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+    min-width: 220px;
+}
+
+#banglish-menu.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.banglish-menu-item {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.banglish-menu-item:first-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.banglish-menu-item:hover {
+    color: #fff;
+}
+
+.banglish-menu-item[data-type="bangla"]:hover {
+    background: linear-gradient(90deg, rgba(0, 184, 148, 0.18), transparent);
+}
+
+.banglish-menu-item[data-type="english"]:hover {
+    background: linear-gradient(90deg, rgba(108, 92, 231, 0.18), transparent);
+}
+
+.banglish-menu-flag {
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* ── Loader ── */
+#banglish-loader {
+    position: absolute;
+    z-index: 2147483647;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(2px);
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border: 1px solid rgba(0, 206, 201, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    color: #00cec9;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#banglish-loader.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.banglish-loader-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0, 206, 201, 0.25);
+    border-top-color: #00cec9;
+    border-radius: 50%;
+    animation: banglish-spin 0.6s linear infinite;
+}
+
+@keyframes banglish-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "Banglish Converter",
+    "version": "1.0",
+    "description": "Convert Banglish to Bangla or English",
+    "icons": {
+        "16": "icon16.png",
+        "32": "icon32.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "permissions": ["activeTab", "scripting", "storage"],
+    "host_permissions": ["https://api-ashen-zeta.vercel.app/*"],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icon16.png",
+            "32": "icon32.png",
+            "48": "icon48.png",
+            "128": "icon128.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": ["content.js"],
+            "css": ["content.css"]
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["logo.png"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}

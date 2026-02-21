@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Banglish Converter</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+            * {
+                font-family: "Inter", Arial, sans-serif;
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                width: 380px;
+                min-height: 400px;
+                background: linear-gradient(135deg, #0f0c29, #1a1a3e, #24243e);
+                overflow-x: hidden;
+            }
+
+            .orb {
+                position: fixed;
+                border-radius: 50%;
+                filter: blur(60px);
+                pointer-events: none;
+                z-index: 0;
+            }
+            .orb-1 {
+                width: 180px;
+                height: 180px;
+                background: rgba(109, 40, 217, 0.25);
+                top: -60px;
+                right: -60px;
+            }
+            .orb-2 {
+                width: 140px;
+                height: 140px;
+                background: rgba(14, 165, 233, 0.2);
+                bottom: -40px;
+                left: -40px;
+            }
+
+            .content {
+                position: relative;
+                z-index: 1;
+                padding: 16px;
+            }
+
+            /* Header */
+            .header {
+                margin-bottom: 16px;
+            }
+            .header-title-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 4px;
+            }
+            .header-emoji {
+                font-size: 20px;
+            }
+            .header-title {
+                color: white;
+                font-size: 17px;
+                font-weight: 700;
+                letter-spacing: -0.3px;
+            }
+            .header-sub {
+                color: rgba(255, 255, 255, 0.35);
+                font-size: 11px;
+            }
+
+            /* Glass card */
+            .glass-card {
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 16px;
+                padding: 16px;
+            }
+
+            /* Label row */
+            .label-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .field-label {
+                color: rgba(255, 255, 255, 0.5);
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+            }
+
+            /* Textarea */
+            .custom-textarea {
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                color: #e2e8f0;
+                width: 100%;
+                resize: none;
+                outline: none;
+                padding: 12px 14px;
+                font-size: 14px;
+                line-height: 1.6;
+                transition:
+                    border-color 0.3s ease,
+                    box-shadow 0.3s ease;
+            }
+            .custom-textarea::placeholder {
+                color: rgba(255, 255, 255, 0.3);
+            }
+            .custom-textarea:focus {
+                border-color: rgba(139, 92, 246, 0.6);
+                box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+            }
+            #outputText {
+                color: #c4b5fd;
+            }
+
+            .section-input {
+                margin-bottom: 12px;
+            }
+
+            /* Buttons row */
+            .btn-row {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 12px;
+                align-items: center;
+            }
+
+            .btn-primary {
+                flex: 1;
+                background: linear-gradient(135deg, #6d28d9, #4f46e5);
+                border: none;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                font-size: 13px;
+                padding: 10px 0;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                letter-spacing: 0.3px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+            }
+            .btn-primary::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent
+                );
+                transition: left 0.4s ease;
+            }
+            .btn-primary:hover::before {
+                left: 100%;
+            }
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(109, 40, 217, 0.5);
+            }
+            .btn-primary:active {
+                transform: translateY(0);
+            }
+
+            .btn-secondary {
+                flex: 1;
+                background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+                border: none;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                font-size: 13px;
+                padding: 10px 0;
+                cursor: pointer;
+                transition: all 0.25s ease;
+                letter-spacing: 0.3px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+            }
+            .btn-secondary::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent
+                );
+                transition: left 0.4s ease;
+            }
+            .btn-secondary:hover::before {
+                left: 100%;
+            }
+            .btn-secondary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5);
+            }
+            .btn-secondary:active {
+                transform: translateY(0);
+            }
+
+            .btn-swap {
+                width: 36px;
+                height: 36px;
+                flex-shrink: 0;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                color: rgba(255, 255, 255, 0.6);
+            }
+            .btn-swap:hover {
+                background: rgba(139, 92, 246, 0.2);
+                border-color: rgba(139, 92, 246, 0.4);
+                color: white;
+                transform: rotate(180deg);
+            }
+
+            .btn-inline {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                color: rgba(255, 255, 255, 0.4);
+                font-size: 11px;
+                padding: 3px 8px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-family: inherit;
+            }
+            .btn-inline:hover {
+                background: rgba(255, 255, 255, 0.06);
+                color: rgba(255, 255, 255, 0.7);
+                border-color: rgba(255, 255, 255, 0.2);
+            }
+
+            /* Divider */
+            .divider {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: rgba(255, 255, 255, 0.2);
+                font-size: 11px;
+                margin-bottom: 12px;
+            }
+            .divider-line {
+                flex: 1;
+                height: 1px;
+                background: rgba(255, 255, 255, 0.07);
+            }
+
+            /* Spinner */
+            .spinner {
+                display: none;
+                width: 14px;
+                height: 14px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-top-color: white;
+                border-radius: 50%;
+                animation: spin 0.7s linear infinite;
+                flex-shrink: 0;
+            }
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-title-row">
+                    <span class="header-emoji">🇧🇩</span>
+                    <span class="header-title">Banglish Converter</span>
+                </div>
+                <p class="header-sub">
+                    Translate between Banglish &amp; Bangla
+                </p>
+            </div>
+
+            <!-- Card -->
+            <div class="glass-card">
+                <!-- Input -->
+                <div class="section-input">
+                    <div class="label-row">
+                        <span class="field-label">Input</span>
+                        <button id="clearBtn" class="btn-inline">
+                            <svg
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.5"
+                            >
+                                <polyline points="3 6 5 6 21 6" />
+                                <path
+                                    d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                                />
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                    <textarea
+                        id="inputText"
+                        class="custom-textarea"
+                        rows="4"
+                        placeholder="Type your Banglish text here..."
+                    ></textarea>
+                </div>
+
+                <!-- Convert buttons -->
+                <div class="btn-row">
+                    <button class="btn-primary" id="toBangla">
+                        <span id="banglaLoader" class="spinner"></span>
+                        <span id="banglaText">🔤 To Bangla</span>
+                    </button>
+
+                    <button class="btn-swap" id="swapBtn" title="Swap texts">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                        >
+                            <polyline points="17 1 21 5 17 9" />
+                            <path d="M3 11V9a4 4 0 014-4h14" />
+                            <polyline points="7 23 3 19 7 15" />
+                            <path d="M21 13v2a4 4 0 01-4 4H3" />
+                        </svg>
+                    </button>
+
+                    <button class="btn-secondary" id="toEnglish">
+                        <span id="englishLoader" class="spinner"></span>
+                        <span id="englishText">🔡 To English</span>
+                    </button>
+                </div>
+
+                <!-- Divider -->
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span>RESULT</span>
+                    <div class="divider-line"></div>
+                </div>
+
+                <!-- Output -->
+                <div>
+                    <div class="label-row">
+                        <span class="field-label">Output</span>
+                        <button id="copyBtn" class="btn-inline">
+                            <svg
+                                width="10"
+                                height="10"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                            >
+                                <rect
+                                    x="9"
+                                    y="9"
+                                    width="13"
+                                    height="13"
+                                    rx="2"
+                                    ry="2"
+                                />
+                                <path
+                                    d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
+                                />
+                            </svg>
+                            <span id="copyLabel">Copy</span>
+                        </button>
+                    </div>
+                    <textarea
+                        id="outputText"
+                        class="custom-textarea"
+                        rows="4"
+                        placeholder="Converted text will appear here..."
+                        readonly
+                    ></textarea>
+                </div>
+            </div>
+        </div>
+
+        <script src="popup.js"></script>
+    </body>
+</html>
